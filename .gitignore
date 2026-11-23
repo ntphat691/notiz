@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output (load this folder via "Load unpacked")
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local Claude settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
