@@ -2,7 +2,7 @@
 
 ## 1.1. Ngôn ngữ được phép
 
-1.1.1. Chỉ dùng TypeScript, JavaScript, Python, Shell, Bash.
+1.1.1. Chỉ dùng TypeScript, JavaScript, Python, Shell, Bash, Windows batch (`.cmd`).
 
 1.1.1.1. Mục đích là để người dùng có thể review toàn bộ code.
 
@@ -20,9 +20,9 @@
 
 1.1.6. Dùng ngôn ngữ khác phải hỏi người dùng trước.
 
-1.1.7. Ngoại lệ đã được đồng ý: file `.cmd` để khởi chạy native host trên Windows.
+1.1.7. File `.cmd` dùng cho việc khởi chạy trên Windows, ví dụ gọi Python chạy native host.
 
-1.1.7.1. File `.cmd` chỉ gọi Python chạy host, không chứa logic khác.
+1.1.7.1. File `.cmd` nên ngắn. Logic phức tạp đặt trong Python hoặc Bash.
 
 ## 1.2. Ngôn ngữ tự nhiên trong code
 
@@ -34,9 +34,15 @@
 
 1.2.4. Thông báo log và lỗi viết bằng tiếng Anh.
 
-1.2.5. Chuỗi hiển thị cho người dùng cuối chưa chốt ngôn ngữ.
+1.2.5. Chuỗi hiển thị cho người dùng hỗ trợ tiếng Anh và tiếng Việt.
 
-1.2.5.1. Nếu cần đa ngôn ngữ thì dùng `chrome.i18n` với thư mục `_locales`.
+1.2.5.1. Tiếng Anh là ngôn ngữ mặc định.
+
+1.2.5.2. Chuỗi hiển thị không viết cứng trong code. Mọi chuỗi lấy từ file ngôn ngữ.
+
+1.2.5.3. Dùng `chrome.i18n` với thư mục `_locales/en` và `_locales/vi`.
+
+1.2.5.4. `chrome.i18n` chọn ngôn ngữ theo ngôn ngữ của trình duyệt. Việc cho người dùng tự chọn trong cài đặt sẽ xem xét sau.
 
 ## 1.3. Phong cách code
 

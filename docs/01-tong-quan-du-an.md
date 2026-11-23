@@ -40,6 +40,8 @@
 
 1.2.7. Giao diện chính là side panel. Có thêm menu chuột phải và phím tắt.
 
+1.2.7.1. Giao diện mặc định tiếng Anh, có hỗ trợ tiếng Việt.
+
 1.2.8. Chi tiết từng chức năng sẽ bổ sung sau.
 
 ## 1.3. Môi trường chạy

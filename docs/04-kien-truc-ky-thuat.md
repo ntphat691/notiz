@@ -106,7 +106,7 @@ side panel ──message──> service worker ──connectNative──> host (
 
 1.3.5.3.1. Vì vậy cần một file `.cmd` hai dòng để gọi Python chạy host.
 
-1.3.5.3.2. File `.cmd` nằm ngoài danh sách ngôn ngữ cho phép. Cần người dùng đồng ý ngoại lệ này.
+1.3.5.3.2. File `.cmd` nằm trong danh sách ngôn ngữ cho phép.
 
 1.3.5.4. Extension cài unpacked cần ID cố định để ghi vào `allowed_origins`.
 
@@ -176,7 +176,23 @@ side panel ──message──> service worker ──connectNative──> host (
 
 1.4.6.4. Index dùng JSON vì đọc ghi nhanh và không cần người dùng sửa tay.
 
-### 1.4.7. Ví dụ
+### 1.4.7. Tìm kiếm
+
+1.4.7.1. Tìm trong tất cả các trường có thể.
+
+1.4.7.1.1. Chủ đề: tên, đường dẫn, mô tả, tag.
+
+1.4.7.1.2. Bookmark: tiêu đề, URL, ghi chú kèm theo.
+
+1.4.7.1.3. Ghi chú: tiêu đề, URL và tiêu đề trang nguồn, tag, nội dung.
+
+1.4.7.2. Các trường ngắn tìm qua index để có kết quả nhanh.
+
+1.4.7.3. Nội dung ghi chú tìm bằng native host quét file.
+
+1.4.7.4. Tìm kiếm không phân biệt hoa thường và không phân biệt dấu tiếng Việt.
+
+### 1.4.8. Ví dụ
 
 ```text
 notiz-workspace/                      # default location: D:\notiz-workspace

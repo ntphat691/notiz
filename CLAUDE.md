@@ -48,7 +48,7 @@
 
 1.4.2. Code, comment, docstring viết bằng tiếng Anh.
 
-1.4.3. Ngôn ngữ code chỉ dùng TypeScript, JavaScript, Python, Shell, Bash.
+1.4.3. Ngôn ngữ code chỉ dùng TypeScript, JavaScript, Python, Shell, Bash, Windows batch (`.cmd`).
 
 1.4.4. Extension phải chạy được trên Chrome và Edge bản mới nhất.
 

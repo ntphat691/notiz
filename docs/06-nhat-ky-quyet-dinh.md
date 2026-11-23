@@ -119,3 +119,19 @@
 1.6.7.1. Menu con hiện tên các chủ đề dùng gần đây.
 
 1.6.8. Phím tắt gồm: mở side panel, lưu nhanh trang, chụp vùng.
+
+## 1.7. 2026-11-23: Ngôn ngữ, định dạng ghi chú, tìm kiếm
+
+1.7.1. Windows batch (`.cmd`) được đưa vào danh sách ngôn ngữ cho phép.
+
+1.7.1.1. Thay cho cách coi `.cmd` là ngoại lệ ở mục 1.6.1.
+
+1.7.2. Ghi chú giữ định dạng `.md` có front matter YAML.
+
+1.7.2.1. Lý do là phân tích dễ như YAML thuần, lại hiển thị và sửa tay tốt hơn.
+
+1.7.3. Tìm kiếm trên tất cả các trường có thể của chủ đề, bookmark và ghi chú.
+
+1.7.4. Giao diện mặc định tiếng Anh, có hỗ trợ tiếng Việt.
+
+1.7.5. Workspace không cần quản lý bằng git.
