@@ -24,13 +24,23 @@
 
 1.2.2.2. Nếu chủ đề chưa có thì tạo mới ngay tại chỗ.
 
-1.2.3. Dữ liệu lưu thành file text hoặc YAML trên máy local.
+1.2.3. Chủ đề có thể lồng nhau. Có index để tìm kiếm nhanh.
 
-1.2.3.1. Các file nằm trong một thư mục riêng, gọi là workspace.
+1.2.4. Ghi chú dạng markdown, kèm URL và tiêu đề trang nguồn.
 
-1.2.4. Giao diện chính là side panel.
+1.2.4.1. Ghi chú có thể chứa ảnh.
 
-1.2.5. Chi tiết từng chức năng sẽ bổ sung sau.
+1.2.5. Nhập bookmark từ trình duyệt vào workspace.
+
+1.2.5.1. Sau khi nhập, bookmark được xóa khỏi trình duyệt.
+
+1.2.5.2. Workspace là nơi lưu trữ chính. Extension không ghi vào thanh bookmark trình duyệt.
+
+1.2.6. Dữ liệu lưu thành file markdown và YAML trong một thư mục riêng, gọi là workspace.
+
+1.2.7. Giao diện chính là side panel. Có thêm menu chuột phải và phím tắt.
+
+1.2.8. Chi tiết từng chức năng sẽ bổ sung sau.
 
 ## 1.3. Môi trường chạy
 

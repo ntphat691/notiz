@@ -10,7 +10,9 @@
 
 1.1.3. JavaScript chỉ dùng cho file cấu hình hoặc khi TypeScript không phù hợp.
 
-1.1.4. Python dùng cho script tiện ích hoặc native messaging host nếu cần.
+1.1.4. Python dùng cho native messaging host và script cài đặt host.
+
+1.1.4.1. Code Python của host chỉ dùng thư viện chuẩn.
 
 1.1.5. Shell và Bash dùng cho script build, cài đặt, đóng gói.
 
@@ -80,7 +82,7 @@
 
 1.5.2. Giao diện viết bằng TypeScript thuần và DOM API. Không dùng React, Vue hay framework khác.
 
-1.5.3. Trình quản lý gói: `npm` hoặc `pnpm`. Chưa chốt.
+1.5.3. Trình quản lý gói là `npm`.
 
 1.5.4. Kiểm tra code: ESLint và Prettier.
 

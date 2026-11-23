@@ -34,9 +34,7 @@
 
 1.3.4. Giai đoạn đầu dùng File System Access API để truy cập workspace.
 
-1.3.4.1. Lý do là không cần cài thêm gì ngoài extension.
-
-1.3.4.2. Lớp lưu trữ tách thành interface để có thể thêm native host sau.
+1.3.4.1. Quyết định này đã được thay bằng mục 1.5.1.
 
 1.3.5. Dùng TypeScript và Vite, không dùng UI framework.
 
@@ -59,3 +57,35 @@
 1.4.3.3. `.claude/settings.json` cấm lệnh `git push` và `git remote set-url`.
 
 1.4.4. Người dùng tự push sau khi review. Cách push nằm ở `07-moi-truong-cai-dat.md`.
+
+## 1.5. 2026-11-23: Native host, dữ liệu và công cụ
+
+1.5.1. Dùng Native Messaging với host viết bằng Python để truy cập workspace.
+
+1.5.1.1. Lý do là người dùng muốn truy cập workspace tự động, không phải cấp lại quyền.
+
+1.5.1.2. Host chỉ dùng thư viện chuẩn Python và chỉ truy cập trong workspace.
+
+1.5.2. Đồng ý cấu trúc workspace: mỗi chủ đề là một thư mục có `topic.yaml`.
+
+1.5.3. Chủ đề được lồng nhau.
+
+1.5.4. Có index để tìm kiếm nhanh, lưu ở `.notiz/index.json`.
+
+1.5.5. Ghi chú dạng markdown, có kèm URL và tiêu đề trang nguồn.
+
+1.5.6. Hỗ trợ lưu ảnh vào workspace. Nguồn ảnh cụ thể chưa chốt.
+
+1.5.7. Workspace là nơi lưu trữ chính.
+
+1.5.7.1. Không ghi bookmark vào thanh bookmark của trình duyệt.
+
+1.5.7.2. Bookmark trình duyệt được quét để nhập vào workspace, rồi xóa khỏi trình duyệt.
+
+1.5.8. Có menu chuột phải và phím tắt.
+
+1.5.9. Trình quản lý gói là `npm`.
+
+1.5.9.1. Lý do là có sẵn cùng Node.js, phổ biến nhất, người review không cần cài thêm.
+
+1.5.9.2. Dự án nhỏ nên ưu điểm tốc độ và dung lượng của `pnpm` không đáng kể.

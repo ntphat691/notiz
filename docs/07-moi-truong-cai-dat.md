@@ -6,7 +6,7 @@
 
 1.1.1.1. Máy hiện tại đang có Node.js `v22.12.0` và npm `10.9.0`.
 
-1.1.2. Python 3.12 trở lên. Chỉ cần khi dùng script Python hoặc native host.
+1.1.2. Python 3.12 trở lên. Bắt buộc vì native host viết bằng Python.
 
 1.1.2.1. Máy hiện tại đang có Python `3.12.10`.
 
@@ -49,15 +49,27 @@ npm run dev
 
 1.3.5. Sau mỗi lần build lại, bấm nút reload của extension trên trang quản lý.
 
-## 1.4. Thiết lập workspace lần đầu
+## 1.4. Cài native host
 
-1.4.1. Mở side panel của extension.
+1.4.1. Native host cần cài một lần trên mỗi máy.
 
-1.4.2. Bấm "Chọn workspace" rồi chọn hoặc tạo một thư mục trống.
+1.4.2. Phần này sẽ hoàn thiện khi có script cài đặt. Các bước dự kiến như sau.
 
-1.4.2.1. Gợi ý: `Documents\notiz-workspace`.
+```bash
+# Register the Python host for Chrome and Edge (current user only)
+bash scripts/install-native-host.sh
 
-1.4.3. Khi trình duyệt thu hồi quyền, bấm "Mở lại workspace".
+# Remove the registration
+bash scripts/uninstall-native-host.sh
+```
+
+1.4.3. Script ghi registry cho user hiện tại. Không cần quyền Administrator.
+
+1.4.4. Workspace mặc định là `%USERPROFILE%\Documents\notiz-workspace`.
+
+1.4.4.1. Host tự tạo thư mục này nếu chưa có.
+
+1.4.5. Sau khi cài host, bấm reload extension trên trang quản lý extension.
 
 ## 1.5. Git
 
