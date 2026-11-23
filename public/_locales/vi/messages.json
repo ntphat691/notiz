@@ -1,0 +1,16 @@
+{
+  "extName": { "message": "notiz" },
+  "extDescription": { "message": "Ghi chú và bookmark theo chủ đề, lưu vào workspace trên máy." },
+  "actionTitle": { "message": "Mở side panel notiz" },
+  "hostStatusTitle": { "message": "Native host" },
+  "hostStatusChecking": { "message": "Đang kiểm tra kết nối..." },
+  "hostStatusConnected": { "message": "Đã kết nối" },
+  "hostStatusFailed": { "message": "Chưa kết nối" },
+  "hostVersionLabel": { "message": "Phiên bản host" },
+  "workspaceLabel": { "message": "Workspace" },
+  "retryButton": { "message": "Thử lại" },
+  "testButton": { "message": "Thử ghi và đọc" },
+  "testPassed": { "message": "Thử ghi và đọc thành công." },
+  "testFailed": { "message": "Thử ghi và đọc thất bại: $ERROR$", "placeholders": { "error": { "content": "$1" } } },
+  "hostHelp": { "message": "Cần cài native host trước. Xem docs/07-moi-truong-cai-dat.md." }
+}

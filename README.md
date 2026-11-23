@@ -4,11 +4,11 @@
 
 1.1.1. `notiz` là Chrome extension để ghi chú và bookmark theo chủ đề khi duyệt web.
 
-1.1.2. Dữ liệu lưu thành file text và YAML trong một thư mục workspace trên máy.
+1.1.2. Dữ liệu lưu thành file markdown và YAML trong một thư mục workspace trên máy.
 
 1.1.3. Hỗ trợ Chrome và Edge bản mới nhất, dùng Manifest V3.
 
-1.1.4. Dự án đang ở giai đoạn thiết kế. Chưa có mã nguồn.
+1.1.4. Dự án đang ở giai đoạn đầu. Mới có khung dự án, native host và side panel kiểm tra kết nối.
 
 ## 1.2. Bắt đầu nhanh
 

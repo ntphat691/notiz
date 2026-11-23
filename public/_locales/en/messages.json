@@ -1,0 +1,16 @@
+{
+  "extName": { "message": "notiz" },
+  "extDescription": { "message": "Topic-based notes and bookmarks saved to a local workspace." },
+  "actionTitle": { "message": "Open notiz side panel" },
+  "hostStatusTitle": { "message": "Native host" },
+  "hostStatusChecking": { "message": "Checking connection..." },
+  "hostStatusConnected": { "message": "Connected" },
+  "hostStatusFailed": { "message": "Not connected" },
+  "hostVersionLabel": { "message": "Host version" },
+  "workspaceLabel": { "message": "Workspace" },
+  "retryButton": { "message": "Retry" },
+  "testButton": { "message": "Test write and read" },
+  "testPassed": { "message": "Write and read test passed." },
+  "testFailed": { "message": "Write and read test failed: $ERROR$", "placeholders": { "error": { "content": "$1" } } },
+  "hostHelp": { "message": "Install the native host first. See docs/07-moi-truong-cai-dat.md." }
+}

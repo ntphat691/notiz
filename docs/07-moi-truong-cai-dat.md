@@ -18,9 +18,7 @@
 
 ## 1.2. Cài đặt môi trường phát triển
 
-1.2.1. Phần này sẽ hoàn thiện khi có `package.json`.
-
-1.2.2. Các bước dự kiến như sau.
+1.2.1. Cài thư viện và build extension.
 
 ```bash
 # Install dependencies
@@ -29,9 +27,27 @@ npm install
 # Build once into dist/
 npm run build
 
-# Rebuild automatically on file changes
+# Rebuild automatically on file changes (readable output, inline source maps)
 npm run dev
 ```
+
+1.2.2. Các lệnh kiểm tra.
+
+```bash
+# Type-check the extension and the Vite config
+npm run typecheck
+
+# Unit tests of the native host (Python standard library unittest)
+npm run test:host
+```
+
+1.2.3. Các lệnh sinh tài nguyên. Chỉ chạy khi cần.
+
+1.2.3.1. `npm run generate:icons` sinh lại icon PNG trong `public/icons/`.
+
+1.2.3.2. `npm run generate:key` in ra ID của extension.
+
+1.2.3.3. `node scripts/generate-extension-key.mjs --new` tạo khóa mới. Lệnh này đổi ID extension nên phải cài lại host.
 
 ## 1.3. Cài extension vào trình duyệt
 
@@ -47,31 +63,61 @@ npm run dev
 
 1.3.4. Bấm "Load unpacked" rồi chọn thư mục `dist/`.
 
-1.3.5. Sau mỗi lần build lại, bấm nút reload của extension trên trang quản lý.
+1.3.5. ID của extension phải là `aoeclfakblgplbcfmalhdohakoicfonn`.
+
+1.3.5.1. ID cố định nhờ khóa `key` trong `public/manifest.json`.
+
+1.3.6. Sau mỗi lần build lại, bấm nút reload của extension trên trang quản lý.
 
 ## 1.4. Cài native host
 
 1.4.1. Native host cần cài một lần trên mỗi máy.
 
-1.4.2. Phần này sẽ hoàn thiện khi có script cài đặt. Các bước dự kiến như sau.
-
 ```bash
+# Preview what will be written, change nothing
+bash scripts/install-native-host.sh --dry-run
+
 # Register the Python host for Chrome and Edge (current user only)
 bash scripts/install-native-host.sh
 
-# Remove the registration
+# Use another workspace folder
+bash scripts/install-native-host.sh --workspace "E:\notes\notiz-workspace"
+
+# Remove the registration (the workspace folder is kept)
 bash scripts/uninstall-native-host.sh
 ```
 
-1.4.3. Script ghi registry cho user hiện tại. Không cần quyền Administrator.
+1.4.2. Script ghi registry cho user hiện tại. Không cần quyền Administrator.
 
-1.4.4. Workspace mặc định là `D:\notiz-workspace`.
+1.4.3. Script sinh ba file trong `native-host/`. Các file này không đưa vào git.
 
-1.4.4.1. Có thể đổi sang ổ hoặc thư mục khác trong file cấu hình của host.
+1.4.3.1. `host-config.json`: đường dẫn workspace.
 
-1.4.4.1. Host tự tạo thư mục này nếu chưa có.
+1.4.3.2. `notiz_host.cmd`: gọi Python chạy `notiz_host.py`.
 
-1.4.5. Sau khi cài host, bấm reload extension trên trang quản lý extension.
+1.4.3.3. `com.ntphat691.notiz.json`: manifest của host, chứa ID extension được phép gọi.
+
+1.4.4. Script dùng bản Python gốc của máy, kể cả khi đang ở trong một venv.
+
+1.4.4.1. Lý do là host chỉ cần thư viện chuẩn. Venv của dự án khác có thể bị xóa và làm hỏng host.
+
+1.4.4.2. Muốn chỉ định Python khác thì thêm tùy chọn `--python "<đường dẫn python.exe>"`.
+
+1.4.5. Workspace mặc định là `D:\notiz-workspace`.
+
+1.4.5.1. Host tự tạo thư mục này ở lần chạy đầu tiên.
+
+1.4.5.2. Chạy lại script với `--workspace` để đổi thư mục.
+
+1.4.6. Nếu di chuyển thư mục repo, phải chạy lại script cài đặt.
+
+1.4.6.1. Lý do là registry và manifest của host chứa đường dẫn tuyệt đối.
+
+1.4.7. Sau khi cài host, bấm reload extension rồi mở side panel.
+
+1.4.7.1. Side panel hiện "Connected" kèm đường dẫn workspace là cài đặt thành công.
+
+1.4.7.2. Nút "Test write and read" ghi rồi đọc lại file `.notiz/connection-test.txt` trong workspace.
 
 ## 1.5. Git
 

@@ -1,0 +1,21 @@
+{
+  "name": "notiz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome/Edge extension for topic-based notes and bookmarks stored in a local workspace.",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch --mode development",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test:host": "python -m unittest discover -s native-host/tests -v",
+    "generate:key": "node scripts/generate-extension-key.mjs",
+    "generate:icons": "python scripts/generate_icons.py"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^22.20.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>notiz</title>
+    <link rel="stylesheet" href="./sidepanel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <img src="/icons/icon-32.png" alt="" width="20" height="20" />
+      <h1>notiz</h1>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="host-title">
+        <h2 id="host-title" data-i18n="hostStatusTitle"></h2>
+
+        <p class="status" id="host-status" data-state="checking" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="host-status-text" data-i18n="hostStatusChecking"></span>
+        </p>
+
+        <dl class="details" id="host-details" hidden>
+          <dt data-i18n="hostVersionLabel"></dt>
+          <dd id="host-version"></dd>
+          <dt data-i18n="workspaceLabel"></dt>
+          <dd id="workspace-root"></dd>
+        </dl>
+
+        <p class="error" id="host-error" hidden></p>
+        <p class="hint" id="host-help" data-i18n="hostHelp" hidden></p>
+
+        <div class="actions">
+          <button type="button" id="retry-button" data-i18n="retryButton"></button>
+          <button type="button" id="test-button" data-i18n="testButton" disabled></button>
+        </div>
+
+        <p class="result" id="test-result" role="status"></p>
+      </section>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
