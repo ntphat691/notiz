@@ -65,7 +65,9 @@ bash scripts/uninstall-native-host.sh
 
 1.4.3. Script ghi registry cho user hiện tại. Không cần quyền Administrator.
 
-1.4.4. Workspace mặc định là `%USERPROFILE%\Documents\notiz-workspace`.
+1.4.4. Workspace mặc định là `D:\notiz-workspace`.
+
+1.4.4.1. Có thể đổi sang ổ hoặc thư mục khác trong file cấu hình của host.
 
 1.4.4.1. Host tự tạo thư mục này nếu chưa có.
 

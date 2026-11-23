@@ -20,6 +20,10 @@
 
 1.1.6. Dùng ngôn ngữ khác phải hỏi người dùng trước.
 
+1.1.7. Ngoại lệ đã được đồng ý: file `.cmd` để khởi chạy native host trên Windows.
+
+1.1.7.1. File `.cmd` chỉ gọi Python chạy host, không chứa logic khác.
+
 ## 1.2. Ngôn ngữ tự nhiên trong code
 
 1.2.1. Tên biến, hàm, class, file viết bằng tiếng Anh.

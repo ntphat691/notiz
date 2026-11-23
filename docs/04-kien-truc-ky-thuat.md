@@ -130,7 +130,7 @@ side panel ──message──> service worker ──connectNative──> host (
 
 ### 1.4.1. Thư mục gốc
 
-1.4.1.1. Đường dẫn mặc định đề xuất là `%USERPROFILE%\Documents\notiz-workspace`.
+1.4.1.1. Đường dẫn mặc định là `D:\notiz-workspace`.
 
 1.4.1.2. Đường dẫn lưu trong file cấu hình của host. Người dùng đổi được.
 
@@ -179,7 +179,8 @@ side panel ──message──> service worker ──connectNative──> host (
 ### 1.4.7. Ví dụ
 
 ```text
-notiz-workspace/
+notiz-workspace/                      # default location: D:\notiz-workspace
+otiz-workspace
 ├── workspace.yaml                    # workspace metadata, format version
 ├── .notiz/
 │   ├── index.json                    # derived index, rebuildable
@@ -223,21 +224,31 @@ Side panel stays open across tab switches.
 
 ## 1.5. Lưu ảnh
 
-1.5.1. Lưu ảnh là khả thi. Có bốn nguồn ảnh.
+1.5.1. Chỉ hỗ trợ hai nguồn ảnh: dán từ clipboard và chụp vùng tự chọn.
 
-1.5.2. Chụp phần trang đang hiển thị bằng `chrome.tabs.captureVisibleTab`.
+1.5.1.1. Không lưu ảnh có sẵn trên trang. Nhờ vậy không cần quyền `<all_urls>`.
 
-1.5.3. Chụp một vùng do người dùng chọn.
+1.5.2. Dán từ clipboard.
 
-1.5.3.1. Cách làm là chụp toàn bộ phần hiển thị rồi cắt theo vùng chọn.
+1.5.2.1. Người dùng dán ảnh vào ô soạn ghi chú trong side panel.
 
-1.5.4. Lưu ảnh trên trang qua menu chuột phải.
+1.5.2.2. Extension lưu ảnh vào `assets/` rồi chèn tham chiếu vào ghi chú.
 
-1.5.4.1. Nếu ảnh cần đăng nhập mới xem được thì extension tải ảnh.
+1.5.3. Chụp vùng tự chọn.
 
-1.5.4.2. Việc tải ảnh từ mọi trang cần quyền host `<all_urls>`. Đây là quyền rộng.
+1.5.3.1. Extension chèn một lớp phủ vào trang để người dùng kéo chọn vùng.
 
-1.5.5. Dán ảnh từ clipboard vào ô soạn ghi chú.
+1.5.3.2. Extension chụp phần trang đang hiển thị bằng `chrome.tabs.captureVisibleTab`, rồi cắt theo vùng chọn.
+
+1.5.3.3. Chỉ chụp được phần đang hiển thị trên màn hình. Không chụp phần phải cuộn mới thấy.
+
+1.5.3.4. Thao tác chụp phải bắt đầu từ menu chuột phải hoặc phím tắt.
+
+1.5.3.4.1. Lý do là quyền `activeTab` chỉ được cấp qua các thao tác này.
+
+1.5.3.4.2. Nút bấm trong side panel không cấp `activeTab`. Muốn chụp từ side panel thì cần quyền `<all_urls>`.
+
+1.5.3.5. Không chụp được trang hệ thống như `chrome://` hoặc Chrome Web Store.
 
 ## 1.6. Nhập bookmark từ trình duyệt
 
@@ -245,35 +256,92 @@ Side panel stays open across tab switches.
 
 1.6.2. Extension đọc cây bookmark bằng `chrome.bookmarks.getTree`.
 
-1.6.3. Người dùng xem trước danh sách và chọn bookmark cần nhập.
+1.6.3. Thư mục bookmark trình duyệt được chuyển thành chủ đề cùng tên.
 
-1.6.4. Extension ghi bookmark vào chủ đề tương ứng trong workspace.
+1.6.3.1. Thư mục lồng nhau chuyển thành chủ đề lồng nhau.
 
-1.6.5. Chỉ sau khi ghi thành công, extension mới xóa bookmark khỏi trình duyệt.
+1.6.4. Người dùng xem trước danh sách và chọn bookmark cần nhập.
 
-1.6.5.1. Trước khi xóa, extension lưu bản sao cây bookmark gốc vào `.notiz/` để khôi phục khi cần.
+1.6.5. Bookmark trùng URL với bookmark đã có trong workspace được đánh dấu trong danh sách xem trước.
 
-## 1.7. Permission dự kiến
+1.6.5.1. Người dùng chọn cho từng mục: bỏ qua, gộp thông tin, hoặc vẫn thêm.
 
-1.7.1. `nativeMessaging`: giao tiếp với native host.
+1.6.6. Extension ghi bookmark vào chủ đề tương ứng trong workspace.
 
-1.7.2. `sidePanel`: hiển thị giao diện chính.
+1.6.7. Xóa khỏi trình duyệt là một bước riêng, cần người dùng bấm xác nhận.
 
-1.7.3. `tabs`: đọc URL và tiêu đề tab đang xem để gợi ý chủ đề.
+1.6.7.1. Chỉ bookmark đã ghi thành công mới được xóa.
 
-1.7.4. `contextMenus`: menu chuột phải "Lưu vào chủ đề".
+1.6.7.2. Trước khi xóa, extension lưu bản sao cây bookmark gốc vào `.notiz/` để khôi phục khi cần.
 
-1.7.5. `bookmarks`: đọc và xóa bookmark trình duyệt khi nhập.
+## 1.7. Menu chuột phải và phím tắt
 
-1.7.6. `storage`: lưu cài đặt nhỏ của extension.
+### 1.7.1. Menu chuột phải
 
-1.7.7. `activeTab`: chụp ảnh tab đang xem khi người dùng thao tác.
+1.7.1.1. Tất cả mục nằm trong một nhóm cha duy nhất tên `notiz`.
 
-1.7.8. Lệnh phím tắt khai báo trong khóa `commands`, không cần permission riêng.
+1.7.1.2. Chrome và Edge tự hiện icon của extension cạnh nhóm cha.
 
-1.7.9. `<all_urls>`: chỉ thêm nếu cần tải ảnh từ trang. Chưa chốt.
+1.7.1.2.1. Các mục con không gắn được icon ảnh riêng. Có thể thêm ký tự emoji vào tên mục nếu muốn.
 
-## 1.8. Cấu trúc thư mục mã nguồn dự kiến
+1.7.1.3. Cấu trúc menu dự kiến như sau.
+
+```text
+notiz (extension icon)
+├── Save page to topic        ▸ recent topics..., Choose another topic...
+├── Capture area to topic     ▸ recent topics..., Choose another topic...
+└── New note for this page
+```
+
+1.7.1.4. Tên chủ đề hiện trực tiếp trong menu con.
+
+1.7.1.4.1. Chỉ hiện các chủ đề dùng gần đây, tối đa khoảng 10 mục.
+
+1.7.1.4.2. Chủ đề lồng nhau hiện dạng đường dẫn, ví dụ `Lập trình / Chrome extension`.
+
+1.7.1.4.3. Mục "Choose another topic..." mở side panel để chọn hoặc tạo chủ đề.
+
+1.7.1.5. Menu phải được tạo sẵn trước khi người dùng bấm chuột phải.
+
+1.7.1.5.1. Chrome không cho sửa menu ngay lúc đang mở. Vì vậy extension cập nhật danh sách mỗi khi chủ đề thay đổi.
+
+1.7.1.6. Tên mục menu sẽ dịch theo ngôn ngữ hiển thị khi chốt ngôn ngữ.
+
+### 1.7.2. Phím tắt
+
+1.7.2.1. Mở hoặc đóng side panel.
+
+1.7.2.2. Lưu nhanh trang hiện tại vào chủ đề dùng gần nhất.
+
+1.7.2.3. Chụp vùng vào chủ đề dùng gần nhất.
+
+1.7.2.4. Chrome cho phép extension đặt sẵn tối đa 4 phím tắt.
+
+1.7.2.5. Người dùng đổi phím tắt ở trang `chrome://extensions/shortcuts` hoặc `edge://extensions/shortcuts`.
+
+## 1.8. Permission dự kiến
+
+1.8.1. `nativeMessaging`: giao tiếp với native host.
+
+1.8.2. `sidePanel`: hiển thị giao diện chính.
+
+1.8.3. `tabs`: đọc URL và tiêu đề tab đang xem để gợi ý chủ đề.
+
+1.8.4. `contextMenus`: menu chuột phải.
+
+1.8.5. `bookmarks`: đọc và xóa bookmark trình duyệt khi nhập.
+
+1.8.6. `storage`: lưu cài đặt nhỏ và danh sách chủ đề dùng gần đây.
+
+1.8.7. `activeTab`: chụp ảnh tab đang xem khi người dùng thao tác.
+
+1.8.8. `scripting`: chèn lớp phủ chọn vùng vào trang khi chụp.
+
+1.8.9. Phím tắt khai báo trong khóa `commands`, không cần permission riêng.
+
+1.8.10. Không xin quyền `<all_urls>`.
+
+## 1.9. Cấu trúc thư mục mã nguồn dự kiến
 
 ```text
 notiz/

@@ -89,3 +89,33 @@
 1.5.9.1. Lý do là có sẵn cùng Node.js, phổ biến nhất, người review không cần cài thêm.
 
 1.5.9.2. Dự án nhỏ nên ưu điểm tốc độ và dung lượng của `pnpm` không đáng kể.
+
+## 1.6. 2026-11-23: Ảnh, bookmark, menu và workspace
+
+1.6.1. Cho phép file `.cmd` để khởi chạy native host trên Windows.
+
+1.6.1.1. Lý do là Windows không cho trình duyệt chạy trực tiếp file `.py`.
+
+1.6.2. Workspace mặc định đặt ở `D:\notiz-workspace`.
+
+1.6.3. Ảnh chỉ lấy từ clipboard hoặc chụp vùng tự chọn.
+
+1.6.3.1. Nhờ vậy không cần quyền `<all_urls>`.
+
+1.6.4. Không lưu đoạn văn bản bôi đen trên trang.
+
+1.6.5. Tên file ghi chú theo dạng `YYYY-MM-DD-<slug>`.
+
+1.6.6. Nhập bookmark từ trình duyệt theo ba quy tắc.
+
+1.6.6.1. Thư mục bookmark chuyển thành chủ đề cùng tên.
+
+1.6.6.2. Bookmark trùng URL được đánh dấu. Người dùng chọn bỏ qua, gộp, hoặc vẫn thêm cho từng mục.
+
+1.6.6.3. Xóa khỏi trình duyệt là bước riêng, cần người dùng xác nhận.
+
+1.6.7. Menu chuột phải gom vào một nhóm cha `notiz`, có icon extension.
+
+1.6.7.1. Menu con hiện tên các chủ đề dùng gần đây.
+
+1.6.8. Phím tắt gồm: mở side panel, lưu nhanh trang, chụp vùng.
