@@ -123,17 +123,13 @@ bash scripts/uninstall-native-host.sh
 
 1.5.1. Repo local đã gắn remote `origin` tới `https://github.com/ntphat691/notiz.git`.
 
-1.5.2. Push đã bị chặn trong clone này. Xem lý do ở `06-nhat-ky-quyet-dinh.md` mục 1.4.
+1.5.2. Claude chỉ commit, không push. Xem `06-nhat-ky-quyet-dinh.md` mục 1.4.
 
-1.5.3. Khi cần push, người dùng tự chạy lệnh push thẳng tới URL.
-
-1.5.3.1. Lệnh này bỏ qua push URL đã chặn nhưng vẫn bị hook chặn.
-
-1.5.3.2. Vì vậy cần thêm `--no-verify` để bỏ qua hook.
+1.5.3. Người dùng tự push sau khi review.
 
 ```bash
 # Manual push by the owner after review
-git push --no-verify https://github.com/ntphat691/notiz.git main
+git push -u origin main
 ```
 
 1.5.4. Repo GitHub phải được tạo trước khi push.

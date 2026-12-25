@@ -48,13 +48,13 @@
 
 1.4.2. Claude chỉ được commit, không được push.
 
-1.4.3. Việc chặn push gồm ba lớp.
+1.4.3. Các lớp chặn push bằng kỹ thuật đã gỡ ngày 2026-12-25.
 
-1.4.3.1. Push URL của `origin` đặt thành `PUSH_DISABLED`.
+1.4.3.1. Lý do là chúng chặn cả lệnh push của người dùng.
 
-1.4.3.2. Hook `.git/hooks/pre-push` luôn trả lỗi.
+1.4.3.2. Việc Claude không push nay dựa vào quy tắc trong `CLAUDE.md` mục 1.5.2.
 
-1.4.3.3. `.claude/settings.json` cấm lệnh `git push` và `git remote set-url`.
+1.4.3.3. `.claude/settings.json` vẫn cấm Claude chạy `git remote set-url`.
 
 1.4.4. Người dùng tự push sau khi review. Cách push nằm ở `07-moi-truong-cai-dat.md`.
 
